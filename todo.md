@@ -6,4 +6,4 @@
 - [x] Provide widget enablement, ordering, configuration, local persistence, and secret-safe import/export.
 - [x] Build a responsive local browser dashboard and plugin developer guide with demo widget contracts.
 - [x] Add portable Linux/Windows launchers, configurable localhost hosting, documentation, and automated tests.
-- [ ] Validate the project, create the private GitHub repository, push it, and verify origin/main parity.
+- [x] Validate the project, create the private GitHub repository, push it, and verify origin/main parity.
