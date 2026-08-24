@@ -1,11 +1,20 @@
 {
-  "name":"command-center",
-  "version":"1.0.0",
-  "private":true,
-  "type":"module",
-  "description":"Portable local-first modular personal command center with safe widget configuration.",
-  "bin":{"command-center":"./src/cli.mjs"},
-  "scripts":{"test":"node --test tests/*.test.mjs","check":"node --check src/*.mjs","demo":"node src/cli.mjs demo --out reports/demo"},
-  "engines":{"node":">=22"},
-  "license":"MIT"
+  "name": "command-center",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portable local-first modular personal command center with safe widget configuration.",
+  "bin": {
+    "command-center": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check src/*.mjs",
+    "demo": "node src/cli.mjs demo --out reports/demo",
+    "start": "node src/render.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
 }
