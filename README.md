@@ -72,3 +72,9 @@ The automated suite covers widget registration, duplicate rejection, render fail
 ## License
 
 MIT.
+
+## Live Render Demo
+
+A responsive, synthetic/demo report is available at [https://command-center-3dwl.onrender.com](https://command-center-3dwl.onrender.com). The hosted view is read-only and preserves the repository's documented local-first boundaries.
+
+<!-- render-live-url:https://command-center-3dwl.onrender.com -->
