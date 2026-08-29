@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: plugins.mjs
+ * PURPOSE: Defines Personal Command Center's widget registry, validates plugin contracts, and supplies the built-in widget set.
+ * ============================================================
+ */
+
 const ID=/^[a-z][a-z0-9-]{2,48}$/;
 export class WidgetRegistry{#widgets=new Map;register(widget){if(!widget||typeof widget!=="object")throw new Error("Widget definition must be an object.");if(typeof widget.id!=="string"||!ID.test(widget.id))throw new Error("Widget id must be a lowercase slug of 3–49 characters.");if(this.#widgets.has(widget.id))throw new Error(`Widget ${widget.id} is already registered.`);for(const key of["title","description"]){if(typeof widget[key]!=="string"||!widget[key].trim())throw new Error(`Widget ${key} is required.`)}if(typeof widget.render!=="function")throw new Error("Widget render must be a function.");this.#widgets.set(widget.id,Object.freeze({...widget,defaultConfig:Object.freeze({...widget.defaultConfig})}));return this}get(id){return this.#widgets.get(id)}list(){return[...this.#widgets.values()].map(widget=>({id:widget.id,title:widget.title,description:widget.description,defaultConfig:{...widget.defaultConfig}}))}render(id,context){const widget=this.#widgets.get(id);if(!widget)return{ok:false,id,error:"Widget is not registered."};try{return{ok:true,id,content:widget.render(Object.freeze({...context}))}}catch(error){return{ok:false,id,error:"Widget failed safely: "+(error instanceof Error?error.message:"unknown error")}}}}
 export const DEMO_WIDGETS=[

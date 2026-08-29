@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: dashboard.mjs
+ * PURPOSE: Builds Personal Command Center's dashboard view model, summary presentation, and interactive HTML report.
+ * ============================================================
+ */
+
 import { createRegistry } from "./plugins.mjs";
 const SENSITIVE=/token|secret|password|api.?key|authorization|cookie|credential/i;const text=value=>typeof value==="string"?value:"";const plain=value=>value&&typeof value==="object"&&!Array.isArray(value);const registry=createRegistry();export const WIDGETS=registry.list();export const DEFAULT_ORDER=WIDGETS.map(widget=>widget.id);export const DEFAULT_STATE=Object.freeze({version:"command-center/v1",order:DEFAULT_ORDER,enabled:Object.freeze(Object.fromEntries(WIDGETS.map(widget=>[widget.id,!['weather','github'].includes(widget.id)]))),config:Object.freeze(Object.fromEntries(WIDGETS.map(widget=>[widget.id,{...widget.defaultConfig}]))),quickLinks:Object.freeze([{label:"GitHub",url:"https://github.com"}]),notes:"",tasks:Object.freeze([])});
 function clone(value){return JSON.parse(JSON.stringify(value))}function safeObject(value,label){if(!plain(value))throw new Error(`${label} must be an object.`);return value}function cleanString(value,max=500){const result=text(value).trim();if(result.length>max)throw new Error(`Text must be at most ${max} characters.`);return result}function noSensitive(value,path="configuration"){if(Array.isArray(value)){value.forEach((item,index)=>noSensitive(item,`${path}[${index}]`));return}if(plain(value)){for(const[key,item]of Object.entries(value)){if(SENSITIVE.test(key))throw new Error(`Sensitive field ${path}.${key} is not allowed in dashboard import/export.`);noSensitive(item,`${path}.${key}`)}}}

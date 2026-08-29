@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: dashboard.test.mjs
+ * PURPOSE: Exercises Personal Command Center's domain behavior, validation, persistence, reporting, and safety boundaries with the Node.js test runner.
+ * ============================================================
+ */
+
 import assert from "node:assert/strict";import test from "node:test";import { DEFAULT_STATE,MemoryStore,exportState,mergeState,validateImport,validateState } from "../src/dashboard.mjs";import { WidgetRegistry,createRegistry } from "../src/plugins.mjs";import { reportHtml,sanitizeImportedQuickLink } from "../src/report.mjs";
 test('registers widget definitions and isolates plugin render failures',()=>{const registry=new WidgetRegistry;registry.register({id:'demo',title:'Demo',description:'Safe test widget',defaultConfig:{},render:()=>'<p>ok</p>'});assert.equal(registry.render('demo',{}).ok,true);assert.throws(()=>registry.register({id:'demo',title:'Duplicate',description:'Duplicate',defaultConfig:{},render:()=>''}),/already registered/);registry.register({id:'broken',title:'Broken',description:'Failure test',defaultConfig:{},render:()=>{throw Error('planned')}});assert.deepEqual(registry.render('broken',{}),{ok:false,id:'broken',error:'Widget failed safely: planned'});assert.ok(createRegistry().list().length>=10);});
 test('persists and merges local configuration through a storage adapter',()=>{const store=new MemoryStore,custom=mergeState({...DEFAULT_STATE,notes:'Local note',tasks:[{id:'t1',label:'Review dashboard',done:false}]});store.set('state',custom);const loaded=store.get('state',DEFAULT_STATE);assert.equal(loaded.notes,'Local note');assert.equal(loaded.tasks[0].label,'Review dashboard');assert.notEqual(loaded,custom);assert.ok(DEFAULT_STATE.order.includes('weather'));assert.ok(DEFAULT_STATE.order.includes('github'));assert.equal(DEFAULT_STATE.enabled.weather,false);assert.equal(DEFAULT_STATE.enabled.github,false);});
