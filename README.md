@@ -29,11 +29,11 @@ Install **Node.js 22+** and pnpm.
 | Serve the generated dashboard | `./run-local.sh serve reports/demo --port=4081` | `run-local.cmd serve reports\demo --port=4081` |
 | Validate a sanitized configuration | `./run-local.sh validate-config config.json` | `run-local.cmd validate-config config.json` |
 
-The local serving port is configurable; replace `4081` with any available port. There is no hosted site URL for this repository.
+The local serving port is configurable; replace `4081` with any available port. Only the generated dashboard HTML is served; other files in the report directory are not exposed.
 
 ## Configure, reorder, import, and export
 
-The sidebar offers enable/disable controls and arrow-based ordering. Browser storage persists the layout, widget settings, quick links, notes, and tasks locally. Export produces a versioned JSON configuration without credentials. Import validates the version, registered widget IDs, unique ordering, safe links, text limits, task limits, and sensitive-field rule before any data is written locally.
+The sidebar offers enable/disable controls and arrow-based ordering. Browser storage persists the layout, widget settings, quick links, notes, and tasks locally. Export produces a versioned JSON configuration without credential-like fields or embedded URL authentication. Import validates the version, registered widget IDs, unique ordering, safe links, text limits, task limits, and sensitive-field rule before any data is written locally. Invalid stored configuration is preserved instead of overwritten; a valid explicit import replaces it.
 
 Import/export is designed for user-controlled migration between browsers or devices. It is not cloud synchronization, version control, encrypted backup, identity management, or shared collaboration. Review exported content before sharing it because notes, task labels, and quick-link labels can still contain personal information even though credentials are rejected.
 
@@ -75,7 +75,7 @@ MIT.
 
 ## Live Render Demo
 
-A responsive, synthetic/demo report is available at [https://command-center-3dwl.onrender.com](https://command-center-3dwl.onrender.com). The hosted view is read-only and preserves the repository's documented local-first boundaries.
+A responsive, synthetic/demo report is available at [https://command-center-3dwl.onrender.com](https://command-center-3dwl.onrender.com). The hosted server serves a generated dashboard only. Widget interactions remain browser-local; no server-side notes, tasks or configuration are stored.
 
 <!-- render-live-url:https://command-center-3dwl.onrender.com -->
 
@@ -100,7 +100,7 @@ Start the local web/report server:
 pnpm start
 ```
 
-Then open the URL printed by the terminal. The production report hosts use http://localhost:4080 unless a different PORT value is set. To choose another port, use PORT=5050 pnpm start on Linux/macOS or set PORT=5050 && pnpm start in Windows Command Prompt.
+Then open the URL printed by the terminal. The local demo server binds to http://127.0.0.1:4080 unless a different PORT value is set. On Render the service binds to the provider-assigned port and serves only generated dashboard HTML. To choose another port, use PORT=5050 pnpm start on Linux/macOS or set PORT=5050 && pnpm start in Windows Command Prompt.
 
 
 ### Use the hosted version
